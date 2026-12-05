@@ -73,3 +73,13 @@ internal/progress/   템플릿의 TUI / Plain / Recording Reporter
 make test    # go test -race ./...
 make lint    # golangci-lint
 ```
+
+## 설치 (go install)
+
+```bash
+go install github.com/hillfolk/pzbackup@latest
+```
+
+## 라이선스
+
+[MIT](LICENSE)
