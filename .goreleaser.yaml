@@ -1,0 +1,93 @@
+# GoReleaser configuration. Validate with `goreleaser check`.
+# Build a local snapshot with `make release-snapshot`.
+version: 2
+
+project_name: pzbackup
+
+before:
+  hooks:
+    - go mod tidy
+    - sh ./scripts/completions.sh
+
+builds:
+  - id: pzbackup
+    main: .
+    binary: pzbackup
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X github.com/hillfolk/pzbackup/cmd.version={{.Version}}
+      - -X github.com/hillfolk/pzbackup/cmd.commit={{.Commit}}
+      - -X github.com/hillfolk/pzbackup/cmd.date={{.Date}}
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - README.md
+      - LICENSE*
+      - completions/*
+
+nfpms:
+  - id: packages
+    package_name: pzbackup
+    maintainer: OWNER <owner@example.com>
+    description: Automatic Project Zomboid save backup CLI.
+    license: MIT
+    formats:
+      - deb
+      - rpm
+      - apk
+    contents:
+      - src: ./completions/pzbackup.bash
+        dst: /usr/share/bash-completion/completions/pzbackup
+        file_info:
+          mode: 0644
+      - src: ./completions/pzbackup.fish
+        dst: /usr/share/fish/vendor_completions.d/pzbackup.fish
+        file_info:
+          mode: 0644
+      - src: ./completions/pzbackup.zsh
+        dst: /usr/share/zsh/site-functions/_pzbackup
+        file_info:
+          mode: 0644
+
+# Homebrew tap (cask). Disabled (skip_upload) by default because it requires an
+# existing OWNER/homebrew-tap repository. Remove skip_upload to enable.
+homebrew_casks:
+  - name: pzbackup
+    repository:
+      owner: hillfolk
+      name: homebrew-tap
+    homepage: https://github.com/hillfolk/pzbackup
+    description: Automatic Project Zomboid save backup CLI.
+    skip_upload: true
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+      - "^chore:"
+
+release:
+  draft: true
