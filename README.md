@@ -8,6 +8,35 @@ Project Zomboid 세이브 자동 백업 CLI. [go-cli-app-template](https://githu
 
 ## 설치
 
+### 배포판 다운로드 (Go 불필요)
+
+[Releases](https://github.com/hillfolk/pzbackup/releases/latest) 에서 OS에 맞는 파일을 받아 압축을 풉니다.
+
+| OS | 파일 |
+| --- | --- |
+| macOS (Apple Silicon) | `pzbackup_<버전>_darwin_arm64.tar.gz` |
+| macOS (Intel) | `pzbackup_<버전>_darwin_amd64.tar.gz` |
+| Windows | `pzbackup_<버전>_windows_amd64.zip` |
+| Linux | `.tar.gz` 또는 `.deb` / `.rpm` / `.apk` |
+
+```bash
+# macOS / Linux 예시
+tar xzf pzbackup_*_darwin_arm64.tar.gz
+sudo mv pzbackup /usr/local/bin/
+# macOS: 서명되지 않은 바이너리라 Gatekeeper가 막으면
+xattr -d com.apple.quarantine /usr/local/bin/pzbackup
+```
+
+Windows 는 zip 안의 `pzbackup.exe` 를 PowerShell / 명령 프롬프트에서 실행합니다 (`pzbackup.exe watch`). 세이브 기본 경로는 `%USERPROFILE%\Zomboid\Saves` 입니다.
+
+### Go 로 설치
+
+```bash
+go install github.com/hillfolk/pzbackup@latest
+```
+
+### 소스에서 빌드
+
 ```bash
 make build            # bin/pzbackup
 make install          # $GOBIN 에 설치
@@ -74,11 +103,6 @@ make test    # go test -race ./...
 make lint    # golangci-lint
 ```
 
-## 설치 (go install)
-
-```bash
-go install github.com/hillfolk/pzbackup@latest
-```
 
 ## 라이선스
 

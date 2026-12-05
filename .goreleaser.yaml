@@ -46,7 +46,7 @@ archives:
 nfpms:
   - id: packages
     package_name: pzbackup
-    maintainer: OWNER <owner@example.com>
+    maintainer: hillfolk <https://github.com/hillfolk>
     description: Automatic Project Zomboid save backup CLI.
     license: MIT
     formats:
@@ -90,4 +90,4 @@ changelog:
       - "^chore:"
 
 release:
-  draft: true
+  draft: false
